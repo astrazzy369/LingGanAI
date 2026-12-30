@@ -1,0 +1,54 @@
+/* The notebook landing page uses real accessible entries and account data only. */
+.studio-content:has(.lg-home){
+  padding:0;isolation:isolate;position:relative;
+  background:var(--lg-bg);border-radius:0
+}
+.studio-content:has(.lg-home)::before{
+  content:"";position:absolute;inset:0 0 auto;height:clamp(485px,38vw,660px);z-index:-1;
+  background:linear-gradient(#04071135,transparent 58%,var(--lg-bg) 99%),radial-gradient(ellipse at 50% 15%,#1b4d61,#102034 50%,#10131a)
+}
+.studio-content:has(.lg-home) .shell-toolbar{margin-inline:var(--app-gutter);border:none;background:none;min-height:60px;height:auto;flex-wrap:wrap;row-gap:8px;padding-block:10px}
+.lg-home{position:relative;max-width:1570px;margin:auto;padding:0 clamp(22px,3.5vw,70px) 48px}
+.lg-summit{max-width:860px;margin:0 auto 46px;text-align:center;padding-top:6px}
+.lg-switch,.lg-switch>*,
+.lg-paste,.lg-source,.lg-source button,.lg-quick,.lg-quick a{display:flex;align-items:center;gap:8px}
+.lg-switch{margin:auto;width:480px;max-width:100%;padding:3px;border-radius:14px;background:#25292dec;border:1px solid #ffffff29;gap:0}
+.lg-switch>*{flex:1;height:35px;justify-content:center;color:#cfced3;font-size:14px;font-weight:550}
+.lg-switch button{cursor:pointer;border:0;background:transparent;padding:0;font-family:inherit}
+.lg-switch button[aria-pressed=true],.lg-source button.lg-go{background:#f6f7f8;color:#111315;font-weight:650;border-radius:11px}
+.lg-switch a:hover,.lg-switch button[aria-pressed=false]:hover{color:white}
+@media(max-width:550px){.lg-switch>*{font-size:12px;white-space:nowrap}.lg-switch{display:grid;grid-template-columns:1.2fr 1fr .85fr 1.18fr}}
+.lg-summit h1{font-size:clamp(27px,2.25vw,40px);color:white;line-height:1.3;font-weight:660;margin:29px 0 23px;text-shadow:0 2px 22px #0005;letter-spacing:.03em}
+.lg-composer{margin:auto;max-width:790px;background:#181c22de;box-shadow:0 15px 45px #0003,inset 0 1px #ffffff06;backdrop-filter:blur(22px);border:1px solid #ffffff38;border-radius:23px;padding:18px;transition:border-color .16s}
+.lg-composer:focus-within{border-color:#8ee4ee9c}
+.lg-paste{align-items:flex-start;text-align:left;gap:13px;padding:2px}
+.lg-paste .icon{margin-top:3px;color:#c7d0d8;width:20px;height:20px}
+.lg-paste textarea{flex:1;min-width:0;resize:none;background:none;border:0;outline:0;color:white;line-height:1.6;font:inherit;padding:0;font-size:16px}
+.lg-paste textarea::placeholder{color:#c6cbd2}
+.lg-paste button{background:none;border:0;font-size:22px;color:#ddd;cursor:pointer}
+.lg-source{margin-top:13px;flex-wrap:wrap}
+.lg-source button,.lg-source select,.lg-quick a{cursor:pointer;font:inherit;font-size:13px;padding:0 14px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff24;color:#f2f3f5;height:36px}
+.lg-source .lg-go{margin-left:auto;height:38px;padding:0 18px;font-size:14px}
+.lg-go:disabled{opacity:.7}
+.lg-home .lg-composer .note-quality{margin:14px 0 0;display:flex;align-items:center;gap:15px;text-align:left;flex-wrap:wrap;border-top:1px solid #ffffff14;padding-top:12px}
+.lg-home .lg-composer .note-quality>div{min-width:170px}
+.lg-quick{margin:18px auto 0;justify-content:center;gap:10px;flex-wrap:wrap}
+.lg-quick a{border-radius:22px;background:#12171cb8;backdrop-filter:blur(12px)}
+.lg-source .icon,.lg-quick .icon{height:16px;width:16px}
+.lg-quick a:hover,.lg-source button:not(.lg-go):enabled:hover{background:#27383ea8;border-color:#bbf8ff88}
+.lg-home .panel-heading h2{font-size:19px;font-weight:640;margin:0 auto 0 0;color:#f6f6f6}
+.lg-home .subtle-link{font-size:13px;color:#c7c8cd}
+.lg-home .subtle-link:hover{color:var(--lg-accent)}
+.lg-home .home-inspiration.panel{padding:0;margin:30px 0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;min-height:0}
+.lg-home .home-template-grid{gap:16px}
+.lg-home .inspiration-card.compact{border-radius:14px;border:1px solid #ffffff13}
+.lg-home .inspiration-card.compact .cover{aspect-ratio:1.48}
+.lg-home .compact .card-title,.lg-home .compact .use-button{font-size:13px}
+.lg-home .compact .card-content{padding:13px}
+.lg-home .compact .platform-badge,.lg-home .compact .category-badge,.lg-home .compact .image-count{font-size:11px}
+.lg-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lg-overview .panel{background:var(--lg-surface);border:1px solid var(--lg-line);border-radius:16px;padding:22px;min-width:0;height:auto}
+.lg-home .model-reminder{margin:14px 0 24px}
+@media(max-width:1200px){.lg-quick{gap:6px}.lg-quick a{padding:0 9px}}
+@media(max-width:1360px){.lg-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-overview .stats{grid-column:1/-1}}
+@media(max-width:1030px){.lg-overview{grid-template-columns:1fr}.lg-home .home-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,26 @@
+name: 故障报告
+description: 提供脱敏的最小复现步骤，安全问题请走私密渠道
+body:
+  - type: markdown
+    attributes:
+      value: 请勿提交凭据、完整日志、任务链接、私人图片或备份。漏洞请按 SECURITY.md 私下报告。
+  - type: input
+    id: environment
+    attributes:
+      label: 版本、操作系统和运行方式
+      placeholder: V0.5.0 / Windows / 离线
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何用公开示例重现
+      description: 写明使用的功能、操作顺序和脱敏错误码。无需重复发起收费请求。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期结果和实际结果
+    validations:
+      required: true

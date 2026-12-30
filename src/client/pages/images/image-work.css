@@ -1,0 +1,93 @@
+.image-work-layout {
+  container: imagework / inline-size;
+  padding: 0 0 16px;
+  --panel-pad: clamp(12px,1.2vw,20px);
+}
+.image-work-layout > .data-heading {min-height:68px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.image-work-layout h1 {margin:0}
+.image-work-nav {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#image-work-refresh :deep(button) {color:var(--lg-accent);border:0;background:transparent;padding-inline:0}
+.image-work-layout :deep(.note-local-editor) {margin:0;background:transparent;padding:0}
+.image-work-layout :deep(.note-canvas-grid) {
+  margin:0;display:grid;gap:16px;align-items:stretch;
+  grid-template-columns:clamp(260px,22cqw,320px) minmax(0,1fr) clamp(300px,26cqw,356px);
+  height:max(560px,calc(100dvh - 148px));
+}
+.image-work-layout :deep(.note-canvas-grid > *) {
+  min-width:0;min-height:0;border:1px solid var(--lg-line);border-radius:14px;background:var(--lg-surface);
+  overflow:auto;padding:var(--panel-pad);scrollbar-width:thin;overflow-wrap:anywhere
+}
+.image-work-layout :deep(.note-reference) {padding:0;max-height:none;border:none;overflow:visible}
+.image-work-layout :deep(.note-reference-images) {grid-template-columns:1fr;gap:14px}
+.image-work-layout :deep(.note-reference-images img) {aspect-ratio:auto;max-height:55dvh;object-fit:contain;background:var(--lg-bg)}
+.image-work-layout :deep(.note-canvas-grid h3) {margin:0 0 12px;font-size:15px;color:var(--lg-text)}
+.image-work-layout :deep(.image-history),
+.image-work-layout :deep(.note-tools > section[aria-label="替换当前图片"]) {border-top:1px solid var(--lg-line);margin-top:18px;padding-top:18px}
+.image-work-layout :deep(.image-history button) {width:100%;white-space:normal;justify-content:center}
+.image-work-layout :deep(.note-current) {display:flex;flex-direction:column;gap:10px}
+.image-work-layout :deep(.note-current > h3) {margin:0;display:flex;align-items:center;gap:8px;min-height:36px}
+.image-work-layout :deep(.note-current > h3::before) {content:"";width:7px;height:7px;border-radius:50%;background:var(--lg-accent)}
+.image-work-layout :deep(.note-current > .data-actions) {margin:0;justify-content:flex-end;gap:8px}
+.image-work-layout :deep(.note-current > h3 + .data-actions) {margin-top:-46px;margin-left:90px;min-height:36px;align-items:center}
+.image-work-layout :deep(.note-current > .data-actions button) {min-height:34px;padding:7px 12px;font-size:13px}
+.image-work-layout :deep(.note-current > p) {margin:0}
+.image-work-layout :deep(.note-current .note-edit-images) {margin:0;grid-template-columns:1fr;display:grid;flex:1 0 max(350px,calc(100dvh - 352px));overflow:auto;scrollbar-width:thin;gap:20px;grid-auto-rows:100%;padding:0 2px}
+.image-work-layout :deep(.note-current .note-edit-images figure) {max-width:none;width:100%;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;align-content:flex-start}
+.image-work-layout :deep(.note-current .note-edit-images :is(img,video)) {width:100%;height:calc(100% - 56px);max-height:none!important;object-fit:contain;aspect-ratio:auto;background:var(--lg-bg);border-radius:10px}
+.image-work-layout :deep(.note-edit-images figcaption) {text-align:center;font-weight:600}
+.image-work-layout :deep(.note-image-actions) {justify-content:center;gap:8px;margin:0}
+.image-work-layout :deep(.note-image-actions .text-button) {color:var(--lg-danger)}
+.image-work-layout :deep(.note-current > .download-links) {padding:10px 0 0;margin:0;border:0;border-top:1px solid var(--lg-line);border-radius:0;background:transparent}
+.image-work-layout :deep(.download-links > :is(p,h3,.data-actions)) {margin:0 0 5px}
+.image-work-layout :deep(.download-links img) {max-width:100%;height:auto}
+.image-work-layout :deep(.note-tools) {display:flex;flex-direction:column;gap:14px;grid-column:auto}
+.image-work-layout :deep(.note-tools > *) {flex-shrink:0;min-width:0;margin:0}
+.image-work-layout :deep(.note-tools :is(label,fieldset)) {margin:0;min-width:0;font-size:13px;color:var(--lg-text)}
+.image-work-layout :deep(.note-tools fieldset) {display:grid;gap:12px;padding:0;border:0}
+.image-work-layout :deep(.note-tools label) {display:grid;gap:7px;grid-template-columns:1fr}
+.image-work-layout :deep(.note-tools :is(select,input,textarea)) {font-size:13px;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.image-work-layout :deep(.note-tools select) {height:38px;padding:0 10px}
+.image-work-layout :deep(.note-tools textarea) {min-height:110px}
+.image-work-layout :deep(.note-tools > .data-actions:empty) {display:none}
+.image-work-layout :deep(.note-tools > .data-actions > .primary) {width:100%;min-height:42px;padding:8px;background:var(--lg-accent);color:var(--lg-inverse)}
+.image-work-layout :deep(.note-tools > .provider-result) {order:0}
+.image-work-layout :deep(.note-current > .data-actions .primary),
+.image-work-layout :deep(.note-tools > .data-actions .primary) {min-width:0;height:auto}
+.image-work-layout :deep(.note-tools > h3) {margin:0}
+.image-work-layout :deep(.note-tools > .data-actions:has(> .primary)) {margin:0}
+.image-work-layout :deep(.note-current .note-image-actions button){min-height:30px;padding:4px 8px}
+.image-work-layout :deep(.note-current .note-image-actions){margin:0}
+.image-work-layout :deep(.note-current figcaption){margin:0;font-size:13px}
+.image-work-layout :deep(.image-source .note-reference-images img){height:auto}
+.image-work-layout :deep(.image-source .note-reference p:empty),
+.image-work-layout :deep(.image-source .note-reference h4:empty){display:none}
+@media(max-height:820px){
+ .image-work-layout :deep(.note-tools){gap:10px}
+ .image-work-layout :deep(.note-tools textarea){min-height:78px;padding:7px}
+ .image-work-layout :deep(.note-tools select){height:34px}
+}
+.image-work-layout :deep(.note-tools > section[aria-label="替换当前图片"]) {order:1;margin:0}
+.image-work-layout :deep(.note-tools h4) {margin:0}
+.image-work-layout :deep(.note-canvas-grid .data-help) {font-size:12px;line-height:1.6}
+@container imagework (max-width:1050px) {
+ .image-work-layout :deep(.note-canvas-grid){grid-template-columns:clamp(210px,24cqw,250px) minmax(0,1fr) 274px;gap:10px}
+ .image-work-layout :deep(.note-canvas-grid > *) {padding:12px}
+
+}
+@container imagework (max-width:840px) {
+ .image-work-layout :deep(.note-canvas-grid){grid-template-columns:minmax(0,1fr) 280px;height:auto}
+ .image-work-layout :deep(.note-current){grid-row:1;min-height:690px}
+ .image-work-layout :deep(.note-current .note-edit-images){flex:none;height:56dvh;min-height:360px}
+ .image-work-layout :deep(.image-source){grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .image-work-layout :deep(.image-history){margin:0;border:0;padding:0}
+}
+@container imagework (max-width:625px) {
+ .image-work-layout :deep(.note-canvas-grid){display:flex;flex-direction:column}
+ .image-work-layout :deep(.image-source){order:2;display:block}
+ .image-work-layout :deep(.note-current){min-height:0}
+ .image-work-layout :deep(.note-current > h3 + .data-actions){margin:0;justify-content:flex-start}
+ .image-work-layout > .data-heading{padding:12px 0}
+ .image-work-nav{width:100%;justify-content:space-between}
+}
+
+.image-work-layout :deep(.note-edit-images figure:has(figcaption button) :is(img,video)) {height:calc(100% - 88px)}

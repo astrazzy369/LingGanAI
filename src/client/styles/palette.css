@@ -1,0 +1,53 @@
+/* Shared between the SPA and the standalone canvas bundle. */
+:root{
+  color-scheme:dark;
+  --lg-bg:#111112;
+  --lg-surface:#1a1a1c;
+  --lg-raised:#222225;
+  --lg-field:#262629;
+  --lg-line:#343437;
+  --lg-edge:#515158;
+  --lg-text:#f4f4f5;
+  --lg-secondary:#d0d0d6;
+  --lg-muted:#a9a9b2;
+  --lg-action:#f6f7f8;
+  --lg-inverse:#111315;
+  --lg-accent:#85e7f8;
+  --lg-ice:#bcf5ff;
+  --lg-tint:#213338;
+  --lg-accent-fill:#176272;
+  --lg-danger:#ff95a2;
+  --lg-danger-bg:#3a2126;
+  --lg-danger-fill:#ab263e;
+  --lg-warn:#f1c480;
+  --lg-good:#80e4c0;
+  --lg-good-bg:#19342e;
+  --lg-good-fill:#116052;
+}
+body{background:var(--lg-bg);color:var(--lg-text)}
+::selection{background:#296475;color:#fff}
+:focus-visible{outline:2px solid var(--lg-accent);outline-offset:3px}
+*{scrollbar-color:#505057 transparent;scrollbar-width:thin}
+input,select,textarea{accent-color:var(--lg-accent)}
+input::placeholder,textarea::placeholder{color:#a1a1aa;opacity:1}
+select option{background:#262629;color:#eee}
+dialog{background:var(--lg-surface);color:var(--lg-text)}
+dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}
+/* Keep the symbol independent of theme and external fonts. */
+body .brand .brand-mark,body .rail .brand i{
+ display:inline-block;width:34px;height:31px;flex:none;position:relative;
+ background:transparent;box-shadow:none;border-radius:0;isolation:isolate
+}
+body .brand .brand-mark::before,body .rail .brand i::before,
+body .brand .brand-mark::after,body .rail .brand i::after{
+ content:"";display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:0;opacity:1;box-shadow:none
+}
+body .brand .brand-mark::before,body .rail .brand i::before{
+ background:white;clip-path:polygon(0 82%,31% 16%,51% 16%,28% 64%,57% 64%,74% 33%,96% 33%,67% 96%,46% 96%,53% 82%)
+}
+body .brand .brand-mark::after,body .rail .brand i::after{
+ background:var(--lg-accent);clip-path:polygon(75% 0,80% 15%,95% 20%,80% 25%,75% 40%,70% 25%,55% 20%,70% 15%)
+}
+@media(prefers-reduced-motion:no-preference){
+ button,a,input,select,textarea{transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s}
+}

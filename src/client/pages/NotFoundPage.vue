@@ -1,0 +1,1 @@
+<template><main class="auth-shell"><section class="glass-panel auth-card"><p class="eyebrow">404</p><h1>没有找到这个页面</h1><p>页面可能已调整，请从工作台重新选择功能。</p><RouterLink class="primary" to="/app/home">返回工作台</RouterLink></section></main></template>

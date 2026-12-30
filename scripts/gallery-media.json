@@ -1,0 +1,62 @@
+[
+  {
+    "file": "emerald.webp",
+    "rank": 12,
+    "sha256": "d083ec8d46d04dee9bf42a71ed1f536053f183b04749b5e212f839bad702e28c"
+  },
+  {
+    "file": "street.webp",
+    "rank": 11,
+    "sha256": "6abf84610dab1ec645035e9f6d62f3ef98e839c9e547dfe4711e4be6d52e0bf6"
+  },
+  {
+    "file": "perfume.webp",
+    "rank": 7,
+    "sha256": "3142d710b085dc44838236a7161219d5d24f099bc1217ddaaf214de17ea7d855"
+  },
+  {
+    "file": "cup.webp",
+    "rank": 4,
+    "sha256": "21e16f5271d9bf05b785f5215e743ce5dc927cb13efc8c9c8d9ea62718d51755"
+  },
+  {
+    "file": "coat.webp",
+    "rank": 9,
+    "sha256": "45f3e8269b907a3ee7042eac814daef0869bd9e499eda3532e42789deca2d79a"
+  },
+  {
+    "file": "peach.webp",
+    "rank": 3,
+    "sha256": "1b2b79a4c3533a61a52a0b6fde9f2e8b3f0f0b53cdbccbd85047614b23bc3a03"
+  },
+  {
+    "file": "loafers.webp",
+    "rank": 6,
+    "sha256": "8476b5f2e37c9233fa7f66afc6944ef9fe201ecd8e0f0ebd24c113e4bf7cc43f"
+  },
+  {
+    "file": "storage.webp",
+    "rank": 2,
+    "sha256": "bfc5225bff682b1f7541da21c92ece1bfbb1ab34345a4e8747e5bf027161ea1b"
+  },
+  {
+    "file": "serum.webp",
+    "rank": 5,
+    "sha256": "b17eb22b9df2009bb66d013ea97a0813eaf21dafce5c647d609bf766dd845197"
+  },
+  {
+    "file": "pendant.webp",
+    "rank": 10,
+    "sha256": "d3aca9b9c5685e3151375b7da07744089108f2b985e367811d66e65b13b6737a"
+  },
+  {
+    "file": "bagel.webp",
+    "rank": 1,
+    "sha256": "8ef00dcfa60b8bc62941f8c7daedb886a07879a969be7ee09887750b9ae252af"
+  },
+  {
+    "file": "knit.webp",
+    "rank": 8,
+    "sha256": "48d56cc6a2814fa7f37ffdb40f037a4c8420370048f099f3a789a203558dc98f"
+  }
+]

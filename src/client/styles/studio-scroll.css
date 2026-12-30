@@ -1,0 +1,33 @@
+/* Shared by the studio shell, detached dialogs and full-screen canvas. */
+html:has(.studio-app,.app .rail,.vue-flow),body:has(.studio-app,.app .rail,.freeCanvas,.workspace,.workspace-dark) *, .studio-app *, #app:has(.vue-flow) * {
+ scrollbar-color:#497887 transparent;
+ scrollbar-width:thin;
+}
+@supports selector(::-webkit-scrollbar){
+ html:has(.studio-app,.app .rail,.vue-flow){scrollbar-width:auto;scrollbar-color:auto}
+ :is(body:has(.studio-app,.workspace,.app .rail,.vue-flow),#app:has(.vue-flow)) *:not([data-hide-scroll]){
+  scrollbar-width:auto;scrollbar-color:auto;
+ }
+ html:has(.studio-app,.app .rail,.vue-flow)::-webkit-scrollbar, :is(body:has(.studio-app,.workspace,.app .rail,.vue-flow),#app:has(.vue-flow)) ::-webkit-scrollbar{width:9px;height:9px}
+ html:has(.studio-app,.app .rail,.vue-flow)::-webkit-scrollbar-track, :is(body:has(.studio-app,.workspace,.app .rail,.vue-flow),#app:has(.vue-flow)) ::-webkit-scrollbar-track,
+ html:has(.studio-app,.app .rail,.vue-flow)::-webkit-scrollbar-corner, :is(body:has(.studio-app,.workspace,.app .rail,.vue-flow),#app:has(.vue-flow)) ::-webkit-scrollbar-corner{background:transparent}
+ html:has(.studio-app,.app .rail,.vue-flow)::-webkit-scrollbar-thumb, :is(body:has(.studio-app,.workspace,.app .rail,.vue-flow),#app:has(.vue-flow)) ::-webkit-scrollbar-thumb{
+  background:linear-gradient(#528c99,#315166) padding-box;border:2px solid transparent;border-radius:16px
+ }
+ html:has(.studio-app,.app .rail,.vue-flow)::-webkit-scrollbar-thumb:hover, :is(body:has(.studio-app,.workspace,.app .rail,.vue-flow),#app:has(.vue-flow)) ::-webkit-scrollbar-thumb:hover,
+ .studio-app .sidebar nav:hover::-webkit-scrollbar-thumb{background:linear-gradient(#86eafa,#4280a3) padding-box}
+}
+.studio-app .sidebar .folder-link{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
+.studio-app .sidebar .folder-link:hover{background:#22262b}
+.studio-app .sidebar .folder-link:after{content:'';display:block;margin-left:auto;margin-right:4px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.studio-app .sidebar .folder-link[aria-expanded=true]:after{transform:rotate(225deg)}
+.studio-app .sidebar .creation-navigation{flex:none}
+.studio-app .sidebar .creation-link.selected{background:linear-gradient(105deg,#17303a,#11212c);color:#84efff}
+.studio-app .sidebar nav.nav{padding-right:4px;margin-right:-6px;scrollbar-gutter:stable;overscroll-behavior:contain}
+@media(min-width:768px) and (max-width:1120px){
+ .studio-app .sidebar .folder-link:after{display:none}
+ .studio-app .sidebar .creation-navigation{display:grid;padding:0;margin:0;border:0}
+ .studio-app .sidebar .creation-link{display:flex;justify-content:center;padding:7px}
+ .studio-app .sidebar .creation-link .icon{display:block;width:17px;height:17px}
+ .studio-app .sidebar .creation-link span{display:none}
+}

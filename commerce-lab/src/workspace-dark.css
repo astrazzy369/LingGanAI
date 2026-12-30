@@ -1,0 +1,14 @@
+body{background:var(--lg-bg);color:var(--lg-text)}
+body .rail{background:#121213;border-color:var(--lg-line);padding-inline:13px}
+.rail .brand{gap:8px;font-size:22px}
+.rail button.here{color:white;background:#29292c}
+body .stageFree .float{background:#232426f5;border-color:#ffffff20;box-shadow:0 6px 12px #0003;color:#eee}
+body .stageFree .float button:hover{background:#353537;color:white}
+body .stageFree .palette{padding:6px}
+body .picFree,body .mixFree{background:#1e1f21;border-color:#3b3b3e;box-shadow:0 7px 20px #0002}
+body .vue-flow__edge-path{stroke:#80d4e1;stroke-width:1.65}
+body .vue-flow__handle{background:#67cede;border:2px solid #1e1f21}
+body .vue-flow__node.selected :is(.picFree,.mixFree){border-color:var(--lg-accent);box-shadow:0 0 0 3px #62d4ef17}
+body .vue-flow__controls button{background:var(--lg-raised);border-color:var(--lg-line);fill:var(--lg-text)}
+body .vue-flow__minimap{background:var(--lg-surface)}
+body .primary:not(:disabled):hover{color:var(--lg-inverse);background:var(--lg-ice)}

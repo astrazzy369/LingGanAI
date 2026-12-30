@@ -1,0 +1,302 @@
+{
+  "goals": {
+    "轻微": 1,
+    "适中": 2,
+    "较大": 3
+  },
+  "shared": {
+    "reshootCommon": "以当前图片中可见的对象为依据，按本张设置重新取景。",
+    "reshootPlanner": "把允许的变化写成一组可以同时拍出的安排。",
+    "reshootFinal": "保留画面中仍可见的细节与合理的大小关系。",
+    "angles": [
+      "平视略偏左",
+      "稍高的斜俯视",
+      "同高偏右"
+    ],
+    "framing": [
+      "主体偏左，右边留白",
+      "主体偏右，下方留出落点",
+      "压缩顶部空白，靠近主体"
+    ],
+    "light": "保留可靠的颜色参照，光线均匀。",
+    "stable": "沿用原本明暗分布。",
+    "newLight": "改变柔光的来向，让暗部有细节。",
+    "ambient": "让现场亮度与环境相称。",
+    "close": "近拍避免遮挡细节。",
+    "eye": "睫毛近拍保留眼周尺度。",
+    "lockedBody": "保持人物姿势",
+    "lockedHand": "手势不变，其他部位顺势配合",
+    "eyeScene": "保持局部拍摄的合理距离。",
+    "eyePose": "以可见部位的活动范围为准。",
+    "space": "按主体实际尺寸选择场地。",
+    "move": "动作需符合当前支撑。",
+    "camera": "机位与动作协调。",
+    "crop": "裁切时留出完整的关注区域。",
+    "planned": "按照本张规划安排背景",
+    "mild": "小范围微调。",
+    "large": "在允许范围内改出显著差别。",
+    "medium": "让变化一眼可辨，保留现场感。",
+    "planNote": "给出明确可行的一种选择。",
+    "executeNote": "输出一幅照片。",
+    "general": "按图判断主要对象。",
+    "safety": "看不清的标识保持不可辨。",
+    "place": "取景可考虑",
+    "fallback": "。如场地不适合，请选择相近的使用环境。",
+    "repair": "确保画面有明确焦点。",
+    "weak": [
+      "随便改",
+      "适当变化"
+    ],
+    "staged": [
+      "影棚布景",
+      "巨幅海报"
+    ],
+    "site": [
+      "路",
+      "店",
+      "家",
+      "室",
+      "厅",
+      "墙",
+      "桌",
+      "窗",
+      "门",
+      "架",
+      "台",
+      "地面"
+    ]
+  },
+  "profiles": {
+    "通用商品": {
+      "pose": [
+        "在原支撑面略调展示方向",
+        "保留用途，换一个自然的展示角度"
+      ],
+      "scenes": [
+        "日常使用的室内",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "饰品": {
+      "pose": [
+        "随原来的佩戴或摆放方式稍微改变朝向",
+        "将装饰面转向观察者"
+      ],
+      "scenes": [
+        "梳妆台旁",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "服装穿搭": {
+      "pose": [
+        "穿着时自然转肩，静置时改变铺放方向",
+        "穿着时调整身体重心，陈列时调整正面朝向"
+      ],
+      "scenes": [
+        "日常出门的走廊",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "鞋靴箱包": {
+      "pose": [
+        "穿着时双脚前后错开，陈列时斜放",
+        "在原有承重条件下略调摆向"
+      ],
+      "scenes": [
+        "门厅",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "美妆护肤": {
+      "pose": [
+        "让容器正面略转向镜头",
+        "保持瓶盖状态，调整摆向"
+      ],
+      "scenes": [
+        "洗手台附近",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "美甲美睫": {
+      "pose": [
+        "改变可见指甲或眼部朝向",
+        "按原展示方式调整局部角度"
+      ],
+      "scenes": [
+        "靠窗的桌边",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "食饮生鲜": {
+      "pose": [
+        "呈现已有表面的另一处细节",
+        "保持食物形态，轻转承载物"
+      ],
+      "scenes": [
+        "餐桌边",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "家居生活": {
+      "pose": [
+        "保留安装方式和支撑点",
+        "保持使用状态，在可移动时微调摆向"
+      ],
+      "scenes": [
+        "客厅",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "数码潮玩": {
+      "pose": [
+        "朝向略偏向镜头",
+        "不改动机构，微调摆放角度"
+      ],
+      "scenes": [
+        "书桌旁",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "母婴玩具": {
+      "pose": [
+        "依照现有摆法改变朝向",
+        "维持已有支撑，不添加使用者"
+      ],
+      "scenes": [
+        "活动室",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    },
+    "宠物用品": {
+      "pose": [
+        "保持原有佩戴或落地状态",
+        "以接触处为支撑，略调展示方向"
+      ],
+      "scenes": [
+        "家中常用角落",
+        "与当前用途相符的日常环境"
+      ],
+      "priority": [
+        "background",
+        "pose",
+        "angle",
+        "framing"
+      ],
+      "cameraFirst": false,
+      "composition": "以可见部分为中心。",
+      "environment": "让背景退到次要位置。",
+      "negative": "不新增无关物件。",
+      "planning": "先确定主体的位置，再决定观察角度。"
+    }
+  }
+}

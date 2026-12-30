@@ -1,0 +1,16 @@
+.invite-popup{width:min(720px,92vw);background:var(--lg-surface);border:1px solid var(--lg-line);border-radius:18px;padding:24px}.invite-popup::backdrop{background:#0009}.lg-invite{color:var(--lg-text);font-size:14px;line-height:1.65;container-type:inline-size}
+.lg-invite .invite-panel,.lg-invite .tile{padding:20px;border:1px solid var(--lg-line);border-radius:16px;background:var(--lg-surface);min-width:0}
+.lg-invite .row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.lg-invite .split{justify-content:space-between}
+.lg-invite .tiles,.lg-invite .pair,.lg-invite .fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));margin:16px 0}
+.lg-invite .pair{grid-template-columns:1.4fr 1fr}.lg-invite .tile b{display:block;font:650 24px/1.5 system-ui;font-variant-numeric:tabular-nums;margin-top:5px}
+.lg-invite small,.lg-invite .sub{color:var(--lg-secondary);font-size:13px}.lg-invite h1,.lg-invite h2,.lg-invite h3{margin:0 0 10px}.lg-invite h2{font-size:18px}
+.lg-invite :is(button,a.action){display:inline-flex;justify-content:center;align-items:center;gap:6px;font:550 13px/1.45 system-ui;border:1px solid var(--lg-edge);color:var(--lg-text);background:var(--lg-field);border-radius:9px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.lg-invite :is(button,a.action):hover{border-color:#b99bf9}.lg-invite button:disabled{opacity:.5;cursor:default}
+.lg-invite button.active,.lg-invite .action.strong,.lg-invite button.strong{color:#20182c;background:#e4d5ff;border-color:transparent}
+.lg-invite input:not([type=checkbox]),.lg-invite select,.lg-invite textarea{box-sizing:border-box;border:1px solid var(--lg-edge);background:var(--lg-bg);color:var(--lg-text);border-radius:9px;padding:10px;max-width:100%;width:100%;margin-top:6px}
+.lg-invite .scroller{overflow:auto}.lg-invite table{border-collapse:collapse;text-align:left;width:100%}.lg-invite :is(th,td){padding:12px 14px;border-bottom:1px solid var(--lg-line);font-size:13px;white-space:nowrap}
+.lg-invite th{color:var(--lg-secondary);font-weight:500}.lg-invite .status{color:#e1b780}.lg-invite [role=alert]{color:#ff8994}
+.lg-invite .invite-banner{background:radial-gradient(ellipse at 100% 0%,#58378666,transparent 62%),linear-gradient(120deg,#17151e,#211932);border:1px solid #a486e933;position:relative;isolation:isolate;overflow:hidden;color:#f6f3ff;border-radius:20px;padding:30px}
+.lg-invite .invite-banner:after{content:'';position:absolute;inset:0 -40px 0 55%;background:repeating-radial-gradient(ellipse at 60% 65%,transparent 0 11px,#c2acff42 12px,transparent 13px);transform:rotate(-27deg) scaleY(1.8);z-index:-1;mask-image:linear-gradient(90deg,transparent,#fff)}
+.lg-invite .invite-banner h1{font-size:clamp(22px,3vw,36px);letter-spacing:-1px}
+@container(max-width:850px){.lg-invite .pair{grid-template-columns:1fr}.lg-invite .invite-panel{padding:14px}.lg-invite .invite-banner{padding:20px}}

@@ -1,0 +1,1 @@
+<template><main class="auth-shell"><section class="glass-panel auth-card"><h1>没有访问权限</h1><p>当前账号无法使用此功能，请联系本机管理员。</p><RouterLink class="primary" to="/app/home">返回工作台</RouterLink></section></main></template>

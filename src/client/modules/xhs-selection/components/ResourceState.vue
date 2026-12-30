@@ -1,0 +1,2 @@
+<script setup lang="ts">defineProps<{loading?:boolean;error?:string;empty?:boolean;message?:string}>();defineEmits<{retry:[]}>()</script>
+<template><div v-if="loading" class="xr-state" role="status"><span class="xr-spinner"/>正在读取已保存数据…</div><div v-else-if="error" class="xr-state xr-error" role="alert"><strong>暂时无法加载</strong><p>{{error}}</p><button class="xr-button" @click="$emit('retry')">重试读取</button></div><div v-else-if="empty" class="xr-state"><span class="xr-empty-icon">⌁</span><strong>{{message||'这里还没有内容'}}</strong><p>可以调整筛选条件，或从爆款笔记中开始探索。</p></div></template>

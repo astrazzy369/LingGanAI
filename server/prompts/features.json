@@ -1,0 +1,1744 @@
+{
+  "image-observe-plan": {"name": "第一阶段 · 主视觉识别", "requiredSections": ["system", "user"], "sections": ["system", "user"], "variables": {"category": {"required": false, "max": 200, "default": ""}, "productMode": {"required": false, "max": 80, "default": ""}, "productFacts": {"required": false, "max": 12000, "default": ""}, "catalog": {"required": false, "max": 6000, "default": ""}}, "output": "observation"},
+  "fragment:copy-selling": {
+    "name": "商品卖点与事实来源", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:copy-common": {
+    "name": "创作共用规则", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:copy-general": {
+    "name": "通用表达", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:copy-emotion": {
+    "name": "情绪导向", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:copy-need": {
+    "name": "需求导向", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:copy-price": {
+    "name": "价格导向", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:visual-plan": {
+    "name": "看图规划", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:photography": {
+    "name": "拍摄与重拍规则", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "fragment:product-strategy": {
+    "name": "商品创作策略", "requiredSections": [], "sections": ["fragment"], "variables": {}, "output": "fragment"
+  },
+  "copywriting": {
+    "name": "基础文案",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "imageCount": {"required": false, "max": 1, "default": "0", "choices": ["0","1","2","3","4","5"]},
+      "productFacts": {
+        "required": false,
+        "max": 9000,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "referenceText": {
+        "required": false,
+        "max": 6000,
+        "default": ""
+      },
+      "style": {
+        "required": false,
+        "max": 100,
+        "default": "通用表达"
+      },
+      "purpose": {
+        "required": false,
+        "max": 100,
+        "default": "介绍"
+      },
+      "length": {
+        "required": false,
+        "max": 20,
+        "default": "auto",
+        "choices": [
+          "auto",
+          "short",
+          "medium",
+          "long"
+        ]
+      },
+      "recentPosts": {
+        "required": false,
+        "max": 6000,
+        "default": ""
+      },
+      "imitationDegree": {
+        "required": false,
+        "max": 40,
+        "default": "moderate",
+        "choices": [
+          "free",
+          "follow",
+          "moderate",
+          "style"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "copywriting"
+  },
+  "optimizer": {
+    "name": "提示词优化",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "requirements": {
+        "required": true,
+        "max": 4000,
+        "default": ""
+      },
+      "category": {
+        "required": false,
+        "max": 200,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "3:4"
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "free": {
+    "name": "自由创作",
+    "requiredSections": [
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate",
+      "analyze"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "3:4",
+        "choices": [
+          "3:4",
+          "1:1",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "outfitLine": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "backgroundDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "poseDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "modelDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "clothingDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "inspire": {
+    "name": "灵感创作",
+    "requiredSections": [
+      "analyze",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "analyze",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "3:4",
+        "choices": [
+          "3:4",
+          "1:1",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "outfitLine": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "backgroundDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "poseDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "modelDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "clothingDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "scene-renew": {
+    "name": "原景出新",
+    "requiredSections": [
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "3:4",
+        "choices": [
+          "3:4",
+          "1:1",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "outfitLine": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "backgroundDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "poseDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "modelDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "clothingDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "fission": {
+    "name": "去同质化裂变",
+    "requiredSections": [
+      "analyze",
+      "plan",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "analyze",
+      "plan",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "3:4",
+        "choices": [
+          "3:4",
+          "1:1",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "outfitLine": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "backgroundDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "poseDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "modelDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "clothingDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "batch": {
+    "name": "批量生图",
+    "requiredSections": [
+      "plan",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "plan",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "3:4",
+        "choices": [
+          "3:4",
+          "1:1",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "outfitLine": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "backgroundDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "poseDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "modelDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "clothingDesc": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "live": {
+    "name": "Live动态提示",
+    "requiredSections": [
+      "motionChat",
+      "i2v"
+    ],
+    "sections": [
+      "system",
+      "motionChat",
+      "i2v"
+    ],
+    "variables": {
+      "direction": {
+        "required": true,
+        "max": 850,
+        "default": ""
+      },
+      "duration": {
+        "required": false,
+        "max": 10,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "amplitude": {
+        "required": false,
+        "max": 100,
+        "default": "轻微"
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "live-h3": {
+    "name": "MiniMax H3 实况图（文戏 / 武戏）",
+    "requiredSections": ["i2v"],
+    "sections": ["i2v"],
+    "variables": {
+      "direction": {"required": true, "max": 850, "default": "The camera drifts slightly at slow speed and gently settles back."},
+      "duration": {"required": true, "max": 2, "default": "3", "choices": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]},
+      "requirements": {"required": false, "max": 600, "default": ""}
+    },
+    "output": "prompt"
+  },
+  "live-delivery": {
+    "name": "Live 双平台动态",
+    "requiredSections": [
+      "motionChat",
+      "i2v"
+    ],
+    "sections": [
+      "system",
+      "motionChat",
+      "i2v"
+    ],
+    "variables": {
+      "direction": {
+        "required": true,
+        "max": 850,
+        "default": ""
+      },
+      "duration": {
+        "required": true,
+        "max": 2,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5", "6", "7", "8", "9", "10", "11", "12"
+        ]
+      },
+      "amplitude": {
+        "required": true,
+        "max": 100,
+        "default": "轻柔"
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      }
+    },
+    "output": "prompt"
+  },
+  "fragment:safety": {
+    "name": "共享安全片段",
+    "requiredSections": [],
+    "sections": [],
+    "variables": {},
+    "output": "fragment"
+  },
+  "fragment:identity": {
+    "name": "共享商品身份片段",
+    "requiredSections": [],
+    "sections": [],
+    "variables": {},
+    "output": "fragment"
+  },
+  "image-free": {
+    "name": "单图自由创作",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "image-inspire": {
+    "name": "单图灵感创作",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "image-scene": {
+    "name": "单图原景出新",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "image-fission-plan": {
+    "name": "裂变拍摄差异规划",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "quantity": {
+        "required": true,
+        "max": 2,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "image-plan"
+  },
+  "image-batch-plan": {
+    "name": "模板组差异规划",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "quantity": {
+        "required": true,
+        "max": 2,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "image-plan"
+  },
+  "image-fission": {
+    "name": "裂变逐张出图",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "shotPrompt": {
+        "required": true,
+        "max": 3200,
+        "default": ""
+      },
+      "diversityBrief": {
+        "required": true,
+        "max": 1000,
+        "default": ""
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "image-batch": {
+    "name": "模板组逐张出图",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "shotPrompt": {
+        "required": true,
+        "max": 3200,
+        "default": ""
+      },
+      "diversityBrief": {
+        "required": true,
+        "max": 1000,
+        "default": ""
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "note-rewrite": {
+    "name": "整篇局部文案改写",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "target": {
+        "required": true,
+        "max": 20,
+        "default": "",
+        "choices": [
+          "title",
+          "body",
+          "topics"
+        ]
+      },
+      "productFacts": {
+        "required": true,
+        "max": 4000,
+        "default": ""
+      },
+      "currentTitle": {
+        "required": false,
+        "max": 200,
+        "default": ""
+      },
+      "currentBody": {
+        "required": false,
+        "max": 10000,
+        "default": ""
+      },
+      "currentTopics": {
+        "required": false,
+        "max": 1500,
+        "default": ""
+      },
+      "instructions": {
+        "required": true,
+        "max": 2000,
+        "default": ""
+      }
+    },
+    "output": "note-patch"
+  },
+  "note-image-redo": {
+    "name": "作品单图重做",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 700,
+        "default": ""
+      },
+      "instructions": {
+        "required": true,
+        "max": 2000,
+        "default": ""
+      },
+      "ratio": {
+        "required": true,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "product-locate": {
+    "name": "商品自动定位与轮廓", "requiredSections":["system","user"], "sections":["system","user"],
+    "variables":{"subject":{"required":true,"max":80,"default":"通用商品"}}, "output":"image-analysis"
+  },
+  "product-check": {
+    "name": "成品商品一致性检查", "requiredSections":["system","user"], "sections":["system","user"],
+    "variables":{"subject":{"required":true,"max":80,"default":"通用商品"}}, "output":"image-analysis"
+  },
+  "image-analysis": {
+    "name": "独立识图与参考分析",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "requirements": {
+        "required": false,
+        "max": 2000,
+        "default": ""
+      }
+    },
+    "output": "image-analysis"
+  },
+  "image-free-plan": {
+    "name": "自由创作差异规划",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "quantity": {
+        "required": true,
+        "max": 2,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "image-plan"
+  },
+  "image-free-multi": {
+    "name": "自由创作逐张出图",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "shotPrompt": {
+        "required": true,
+        "max": 3200,
+        "default": ""
+      },
+      "diversityBrief": {
+        "required": true,
+        "max": 1000,
+        "default": ""
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "image-inspire-plan": {
+    "name": "灵感创作差异规划",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "quantity": {
+        "required": true,
+        "max": 2,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "image-plan"
+  },
+  "image-inspire-multi": {
+    "name": "灵感创作逐张出图",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "shotPrompt": {
+        "required": true,
+        "max": 3200,
+        "default": ""
+      },
+      "diversityBrief": {
+        "required": true,
+        "max": 1000,
+        "default": ""
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "image-scene-plan": {
+    "name": "原景出新差异规划",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "quantity": {
+        "required": true,
+        "max": 2,
+        "default": "3",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "image-plan"
+  },
+  "image-scene-multi": {
+    "name": "原景出新逐张出图",
+    "requiredSections": [
+      "system",
+      "generate"
+    ],
+    "sections": [
+      "system",
+      "generate"
+    ],
+    "variables": {
+      "category": {
+        "required": true,
+        "max": 200,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "identityFeatures": {
+        "required": false,
+        "max": 1000,
+        "default": ""
+      },
+      "ratio": {
+        "required": false,
+        "max": 10,
+        "default": "1:1",
+        "choices": [
+          "1:1",
+          "3:4",
+          "4:3",
+          "9:16",
+          "16:9"
+        ]
+      },
+      "shotPrompt": {
+        "required": true,
+        "max": 3200,
+        "default": ""
+      },
+      "diversityBrief": {
+        "required": true,
+        "max": 1000,
+        "default": ""
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      }
+    },
+    "output": "prompt"
+  },
+  "title-variants": {
+    "name": "热门标题 · 标题裂变",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "reference": {
+        "required": false,
+        "max": 120,
+        "default": ""
+      },
+      "category": {
+        "required": false,
+        "max": 100,
+        "default": ""
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "direction": {
+        "required": false,
+        "max": 20,
+        "default": "智能推荐"
+      },
+      "quantity": {
+        "required": false,
+        "max": 2,
+        "default": "5"
+      },
+      "keywords": {
+        "required": false,
+        "max": 240,
+        "default": ""
+      },
+      "previous": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "instruction": {
+        "required": false,
+        "max": 150,
+        "default": ""
+      }
+    },
+    "output": "title-variants"
+  },
+  "topics": {
+    "name": "历史话题推荐",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      },
+      "productFacts": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "style": {
+        "required": false,
+        "max": 100,
+        "default": "自然"
+      }
+    },
+    "output": "topics"
+  },
+  "copywriting-personal": {
+    "name": "个人文风",
+    "requiredSections": [
+      "system",
+      "user"
+    ],
+    "sections": [
+      "system",
+      "user"
+    ],
+    "variables": {
+      "imageCount": {"required": false, "max": 1, "default": "0", "choices": ["0","1","2","3","4","5"]},
+      "productFacts": {
+        "required": false,
+        "max": 9000,
+        "default": ""
+      },
+      "requirements": {
+        "required": false,
+        "max": 4000,
+        "default": ""
+      },
+      "referenceText": {
+        "required": false,
+        "max": 6000,
+        "default": ""
+      },
+      "style": {
+        "required": false,
+        "max": 100,
+        "default": "通用表达"
+      },
+      "purpose": {
+        "required": false,
+        "max": 100,
+        "default": "介绍"
+      },
+      "length": {
+        "required": false,
+        "max": 20,
+        "default": "auto",
+        "choices": [
+          "auto",
+          "short",
+          "medium",
+          "long"
+        ]
+      },
+      "recentPosts": {
+        "required": false,
+        "max": 6000,
+        "default": ""
+      },
+      "imitationDegree": {
+        "required": false,
+        "max": 40,
+        "default": "moderate",
+        "choices": [
+          "free",
+          "follow",
+          "moderate",
+          "style"
+        ]
+      },
+      "sourceNote": {
+        "required": false,
+        "max": 20000,
+        "default": ""
+      },
+      "productMode": {
+        "required": false,
+        "max": 30,
+        "default": "source-product",
+        "choices": [
+          "source-product",
+          "own-product", "standard-product"
+        ]
+      },
+      "writingSamples": {
+        "required": true,
+        "max": 75000,
+        "default": ""
+      }
+    },
+    "output": "copywriting"
+  }
+}
