@@ -45,7 +45,7 @@ export function scan(name,data){
 }
 export function safePath(key){
  if(!allowed.has(key)||key.includes('\\')||key.includes(':')||key.split('/').some(p=>!p||p==='.'||p==='..')||
-  (!media.has(key)&&key!=='licenses/CC-BY-4.0.txt'&&!(/^(?:LICENSE|Dockerfile|\.gitignore|\.gitattributes|\.dockerignore)$|\.(?:ts|mts|js|mjs|json|vue|css|svg|html|sql|py|ps1|md|cmd|bat|yaml|yml)$/.test(key)))||
+  (!media.has(key)&&!['licenses/CC-BY-4.0.txt','scripts/windows/Desktop.cs','scripts/windows/Setup.cs'].includes(key)&&!(/^(?:LICENSE|Dockerfile|\.gitignore|\.gitattributes|\.dockerignore)$|\.(?:ts|mts|js|mjs|json|vue|css|svg|html|sql|py|ps1|md|cmd|bat|yaml|yml)$/.test(key)))||
   (key.endsWith('.sql')&&!['migrations/0001_schema.sql','migrations/0002_defaults.sql','server/providers/community-limits.sql'].includes(key)))
   throw Error('文件不在发布范围内，请人工核对清单')
 }
@@ -59,7 +59,7 @@ export async function validate(name,data){
  if(m.format!==(photos.has(name)?'jpeg':name.endsWith('.gif')?'gif':'webp')||m.exif||m.xmp||m.iptc||m.comments?.length)throw Error('图片格式或元数据异常 '+name)
 }
 export async function collect(dir=root,strict=true){
- if(allowed.size!==files.length||new Set(files.map(k=>k.toLowerCase())).size!==files.length||photos.size!==4||gallery.length!==12||media.size!==22)throw Error('发布清单重复或不完整')
+ if(allowed.size!==files.length||new Set(files.map(k=>k.toLowerCase())).size!==files.length||photos.size!==4||gallery.length!==12||media.size!==26)throw Error('发布清单重复或不完整')
  const entries=Object.create(null)
  async function visit(prefix){
   for(const e of await readdir(resolve(dir,prefix),{withFileTypes:true})){

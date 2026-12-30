@@ -9,9 +9,9 @@ const info=ref<InstanceState>(),busy=ref(false),error=ref('')
 const email=ref(''),password=ref(''),token=ref('')
 const controller=new AbortController()
 const steps=[
- ['接入模型','在「API 与模型」填写个人 API 地址、密钥与模型名称，文字、图片和视频可独立配置。'],
- ['准备素材','将参考图放入素材库，或从产品档案开始一篇新笔记。'],
- ['开始创作','生成图片和文案，或在无限画布编排自己的工作流。'],
+ ['先离线看示例','用管理员邮箱登录，进入工作台首页。打开「探索画廊」，选一份模板试着搭画布。'],
+ ['接入自己的模型','在「API 与模型」按需填写地址、密钥和模型名。文字、图片和视频可以分开配置。'],
+ ['确认费用再联网','设好调用上限，保存草稿。切换到联网模式后再生成，模型服务商可能收费。'],
 ]
 async function load(){
  busy.value=true
@@ -78,7 +78,7 @@ onBeforeUnmount(()=>{controller.abort();token.value='';password.value=''})
     </template>
     <template v-else>
      <h2 id="form-title">创建本机管理员</h2>
-     <p>仅首次启动时需要。请从启动窗口复制口令，关闭窗口后可重新运行「2.启动灵感AI」查看。</p>
+     <p>使用 Windows 安装包时，请回到「灵感 AI 社区版」控制台创建账号，无需复制口令。源码用户可从启动终端复制本次口令。</p>
      <form @submit.prevent="setup">
       <label>管理员邮箱<input v-model.trim="email" type="email" maxlength="254" autocomplete="username" placeholder="name@example.com" required/></label>
       <label>登录密码<input v-model="password" type="password" minlength="12" maxlength="20" autocomplete="new-password" placeholder="12–20 个字符" required/></label>

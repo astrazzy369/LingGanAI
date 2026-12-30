@@ -6,6 +6,8 @@
 
 灵感 AI 是一套在自己电脑上运行的创作工作台。你可以从一张参考图开始，写标题、做配图、修改局部细节，也可以在无限画布里把常用步骤连起来，下次上新时替换素材继续用。
 
+**[下载 Windows x64 安装包](https://github.com/astrazzy369/LingGanAI/releases/download/v0.5.0/LingGanAI-Community-Setup-0.5.0-x64.exe)**　·　[第一次使用，跟图安装](docs/Windows.md)　·　[版本说明及校验值](https://github.com/astrazzy369/LingGanAI/releases/tag/v0.5.0)
+
 [界面预览](#界面预览) · [快速开始](#快速开始) · [第一次创作](#第一次创作) · [接入模型](#接入模型) · [画布模板](#画布模板) · [备份与恢复](#备份与恢复) · [常见问题](#常见问题) · [开发与贡献](#开发与贡献)
 
 [![无限画布中，祖母绿戒指的深底主图和浅底参考图沿蓝紫连线汇入生成节点](docs/screenshots/flow.gif)](docs/screenshots/flow.gif)
@@ -59,7 +61,11 @@
 
 ## 快速开始
 
-### Windows 双击启动
+### Windows 一键安装
+
+[下载安装包](https://github.com/astrazzy369/LingGanAI/releases/download/v0.5.0/LingGanAI-Community-Setup-0.5.0-x64.exe)，点 **一键安装并启动**，接着创建本机管理员并在浏览器登录。以后双击桌面「灵感 AI 社区版」即可。首次安装需联网，系统盘请预留 3 GB。安装版使用 18946 端口，资料与源码版独立。[查看图文教程](docs/Windows.md)。
+
+### Windows 源码版双击启动
 
 将源码包**完整解压到本机可写目录**。不要在压缩软件的预览窗口里直接运行脚本。
 
